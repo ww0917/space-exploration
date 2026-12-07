@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starlight Reach — a space exploration game</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="800"></canvas>
+
+  <div id="hud" class="hidden">
+    <div id="topbar">
+      <div class="brand">STARLIGHT REACH</div>
+      <div class="stat"><span class="label">CREDITS</span><span id="credits" class="value gold">0</span></div>
+      <div class="stat"><span class="label">ORE</span><span id="ore" class="value">0</span></div>
+      <div class="stat"><span class="label">FUEL</span><div class="bar"><div id="fuelbar" class="fill fuel"></div></div><span id="fuel" class="value">100</span></div>
+      <div class="stat"><span class="label">HULL</span><div class="bar"><div id="hullbar" class="fill hull"></div></div><span id="hull" class="value">100</span></div>
+      <div class="stat"><span class="label">TIME</span><span id="clock" class="value">5:00</span></div>
+      <button id="scanbtn" type="button">SCAN [E]</button>
+      <button id="mutebtn" type="button">SOUND ON</button>
+    </div>
+
+    <div id="objective"><span id="objtext">Survey the Reach — scan planets and anomalies, then bring the finds home.</span></div>
+
+    <div id="logpanel">
+      <div class="logtitle">DISCOVERY LOG</div>
+      <ul id="log"></ul>
+    </div>
+
+    <div id="toast"></div>
+    <canvas id="minimap" width="200" height="140"></canvas>
+    <div id="hint">W / ↑ thrust &nbsp;·&nbsp; A D steer &nbsp;·&nbsp; S brake &nbsp;·&nbsp; E scan &nbsp;·&nbsp; dock at stations to refuel &nbsp;·&nbsp; R restart</div>
+  </div>
+
+  <div id="title" class="overlay">
+    <h1>STARLIGHT REACH</h1>
+    <p class="tagline">Chart the unmapped Reach. Spend your fuel wisely — the richest finds lie furthest out.</p>
+    <div class="brief">
+      <div><b>FLY</b> W / ↑ to thrust, A D to steer, S to brake</div>
+      <div><b>SCAN</b> E to ping the scanner — it reveals hidden sites</div>
+      <div><b>DISCOVER</b> fly close to a planet or anomaly to log it and earn credits</div>
+      <div><b>SURVIVE</b> watch fuel and hull — dock at stations to refuel, mind the asteroids and the star</div>
+    </div>
+    <p class="go">Press ENTER or click to launch — 5:00 on the mission clock</p>
+  </div>
+
+  <div id="gameover" class="overlay hidden">
+    <h1 id="endtitle">MISSION COMPLETE</h1>
+    <p id="endsummary" class="tagline"></p>
+    <div id="endstats" class="brief"></div>
+    <p class="go">Press R to fly again</p>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
